@@ -1,14 +1,14 @@
-import Fluent
 import Vapor
 
 func routes(_ app: Application) throws {
     app.get { req async in
-        "It works!"
+        APIAssistantStatusResponse(
+            service: "swift-api-query-assistant",
+            status: "ok",
+            documentationHost: app.runtimeConfiguration.appleDeveloperBaseURL.absoluteString,
+            llmEndpoint: app.runtimeConfiguration.lmStudioChatCompletionsURL.absoluteString
+        )
     }
 
-    app.get("hello") { req async -> String in
-        "Hello, world!"
-    }
-
-    try app.register(collection: TodoController())
+    try app.register(collection: APIQueryController())
 }
